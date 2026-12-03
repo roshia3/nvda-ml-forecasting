@@ -150,19 +150,134 @@ Choices made to keep the evaluation honest:
 
 ---
 
+
 ## Results
 
-> *Experiments in progress. Table and chart will be added once complete.*
+### 1. Model Performance
 
-| Model | Test Accuracy |
-|---|---|
-| Majority-class baseline | _TBD_ |
-| Logistic Regression | _TBD_ |
-| Random Forest | _TBD_ |
+All three models were evaluated on the same held-out test dataset containing 301 trading-day observations.
 
-![Model comparison](model_comparison.png)
+| Model | Training Accuracy | Testing Accuracy | Correct Predictions |
+|---|---:|---:|---:|
+| Majority-class baseline | 54.67% | 52.82% | 159/301 |
+| Logistic Regression | 54.50% | **54.15%** | **163/301** |
+| Random Forest | **69.92%** | 52.16% | 157/301 |
 
-**Key findings:** _TBD_
+![Model Comparison](results/model_comparison.png)
+
+Logistic Regression achieved the highest testing accuracy of 54.15%, outperforming the majority-class baseline by 1.33 percentage points and Random Forest by 1.99 percentage points.
+
+However, Logistic Regression correctly predicted only four additional observations compared to the majority-class baseline. This indicates that its improvement in predictive performance was limited.
+
+Random Forest, despite its greater complexity, performed slightly worse than the majority-class baseline on unseen data.
+
+---
+
+### 2. Model Complexity and Generalization
+
+| Model | Training Accuracy | Testing Accuracy | Generalization Gap |
+|---|---:|---:|---:|
+| Logistic Regression | 54.50% | 54.15% | 0.35 pp |
+| Random Forest | 69.92% | 52.16% | 17.76 pp |
+
+*pp = percentage points*
+
+Random Forest achieved substantially higher training accuracy than Logistic Regression but experienced a significant decrease in accuracy when evaluated on unseen data.
+
+This suggests possible overfitting, where the model learns patterns specific to the training dataset that do not generalize well to future observations.
+
+Logistic Regression demonstrated a much smaller generalization gap. However, its relatively low training and testing accuracies indicate limited predictive ability rather than strong generalization alone.
+
+These results suggest that additional model complexity does not necessarily improve predictive performance, particularly when working with noisy financial data.
+
+---
+
+### 3. Classification Performance
+
+Accuracy alone does not fully describe how well a model distinguishes between upward and non-upward stock movements. Confusion matrices and additional classification metrics were used to investigate the prediction behavior of each model.
+
+#### Majority-Class Baseline
+
+![Baseline Confusion Matrix](results/majority-class_baseline_confusion_matrix.png)
+
+The majority-class baseline predicted UP for every observation because upward movements were more common in the training dataset.
+
+#### Logistic Regression
+
+![Logistic Regression Confusion Matrix](results/logistic_regression_confusion_matrix.png)
+
+Logistic Regression strongly favored upward predictions. It correctly identified approximately 98% of actual upward movements but only 5% of non-upward movements.
+
+#### Random Forest
+
+![Random Forest Confusion Matrix](results/random_forest_confusion_matrix.png)
+
+Random Forest demonstrated more balanced prediction behavior, correctly identifying approximately 58% of upward movements and 46% of non-upward movements.
+
+#### Classification Metrics
+
+| Metric | Majority-Class Baseline | Logistic Regression | Random Forest |
+|---|---:|---:|---:|
+| Not Up Precision | 0.00 | **0.70** | 0.49 |
+| Not Up Recall | 0.00 | 0.05 | **0.46** |
+| Up Precision | 0.53 | 0.54 | 0.54 |
+| Up Recall | 1.00 | 0.98 | 0.58 |
+| Macro F1-score | 0.35 | 0.39 | **0.52** |
+
+Although Logistic Regression achieved the highest overall testing accuracy, Random Forest achieved the highest macro F1-score and demonstrated more balanced classification performance.
+
+This highlights the importance of using multiple evaluation metrics rather than relying solely on classification accuracy.
+
+---
+
+### 4. Time-Series Cross-Validation
+
+To investigate whether model performance was consistent across different historical periods, five-fold time-series cross-validation was performed using the training dataset.
+
+An expanding-window approach was used, where each model was trained on earlier observations and validated on subsequent observations. A one-observation boundary gap was maintained to prevent target leakage.
+
+The final test dataset remained separate from cross-validation.
+
+| Fold | Majority-Class Baseline | Logistic Regression | Random Forest |
+|---|---:|---:|---:|
+| Fold 1 | 55.50% | 55.50% | 54.50% |
+| Fold 2 | 49.50% | 51.00% | 53.50% |
+| Fold 3 | 52.50% | 51.00% | 51.00% |
+| Fold 4 | 55.50% | 55.00% | 57.50% |
+| Fold 5 | 57.00% | 56.00% | 52.50% |
+| **Mean Accuracy** | **54.00%** | 53.70% | 53.80% |
+| Standard Deviation (pp) | 2.68 | 2.23 | 2.18 |
+
+Neither Logistic Regression nor Random Forest outperformed the majority-class baseline in average cross-validation accuracy.
+
+Although both models occasionally performed better than the baseline in individual validation periods, neither demonstrated a consistent predictive advantage across different historical periods.
+
+---
+
+### Key Findings
+
+- **Model complexity does not guarantee better performance.** Random Forest achieved higher training accuracy but lower testing accuracy than Logistic Regression.
+
+- **More flexible models may be more susceptible to overfitting.** Random Forest exhibited a generalization gap of 17.76 percentage points, compared to only 0.35 percentage points for Logistic Regression.
+
+- **Simple baselines are essential.** Neither trained model consistently outperformed the majority-class baseline across the five validation periods.
+
+- **Evaluation metrics matter.** Logistic Regression achieved the highest testing accuracy, while Random Forest achieved the highest macro F1-score and more balanced classification performance.
+
+- **Historical price and volume features demonstrated limited predictive value in this experiment.** Neither model established a substantial and consistent ability to predict NVIDIA's next-day stock direction.
+
+### Research Conclusion
+
+The objective of this experiment was to investigate whether increasing model complexity improves predictive performance when forecasting short-term stock price movements.
+
+The results suggest that a more complex nonlinear model does not necessarily outperform a simpler statistical model. While Random Forest demonstrated a greater ability to fit historical training data, this improvement did not translate into higher testing accuracy.
+
+These findings highlight the challenges of learning reliable patterns from noisy financial data and the importance of evaluating model generalization, rather than training performance alone.
+
+This experiment does not establish that financial markets are impossible to predict. Instead, it demonstrates the limitations of the selected features and models within the scope of this particular case study.
+ 
+---
+
 
 ---
 
