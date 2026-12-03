@@ -248,6 +248,14 @@ The final test dataset remained separate from cross-validation.
 | **Mean Accuracy** | **54.00%** | 53.70% | 53.80% |
 | Standard Deviation (pp) | 2.68 | 2.23 | 2.18 |
 
+<p align="center">
+  <img src="results/cross_validation.png" alt="Time-Series Cross-Validation Performance" width="700">
+</p>
+
+<p align="center">
+  <em>Figure 5. Model accuracy across five time-series validation folds.</em>
+</p>
+
 Neither Logistic Regression nor Random Forest outperformed the majority-class baseline in average cross-validation accuracy.
 
 Although both models occasionally performed better than the baseline in individual validation periods, neither demonstrated a consistent predictive advantage across different historical periods.
@@ -301,15 +309,51 @@ Stating these up front is part of doing the research properly.
 
 ---
 
+
 ## Repository Structure
 
 ```
-├── NVDA_Stock_Prediction.ipynb   # Main Colab notebook
-├── NVDA_raw_data.csv             # Raw Yahoo Finance data
-├── NVDA_processed_data.csv       # Features + target labels
-├── model_comparison.png          # Accuracy comparison chart
-└── README.md
+nvda-ml-forecasting/
+│
+├── NVDA_Stock_Prediction.ipynb      # Complete Colab notebook
+├── NVDA_raw_data.csv                # Raw Yahoo Finance data
+├── NVDA_processed_data.csv          # Processed features and target labels
+│
+├── download_data.py                 # Download historical stock data
+├── shape.py                         # Dataset exploration
+├── create_duplicate_data.py         # Create a working copy of the dataset
+├── clean_data.py                    # Data cleaning and preprocessing
+├── feature_engineering.py           # Calculate the four input features
+├── label_target.py                  # Generate binary target labels
+├── save_data.py                     # Save processed dataset
+├── split_data.py                    # Chronological training/testing split
+│
+├── baseline_model.py                # Majority-class baseline
+├── logistic_regression.py           # Logistic Regression model
+├── random_forest.py                 # Random Forest model
+├── compare_models.py                # Compare model performance
+├── visualize_results.py             # Generate accuracy comparison chart
+├── confusion_matrices.py            # Generate confusion matrices
+├── classification_reports.py        # Precision, recall, and F1-score
+├── cross_validation.py              # Five-fold time-series cross-validation
+├── visualize_cross_validation.py    # Visualize cross-validation performance
+│
+├── results/
+│   ├── README.md
+│   ├── model_comparison.png
+│   ├── majority-class_baseline_confusion_matrix.png
+│   ├── logistic_regression_confusion_matrix.png
+│   ├── random_forest_confusion_matrix.png
+│   └── cross_validation.png
+│
+├── requirements.txt                 # Required Python libraries
+└── README.md                        # Project documentation
 ```
+
+The complete Jupyter notebook contains the end-to-end experimental pipeline, from data collection and preprocessing to model training, evaluation, and visualization.
+
+Individual Python scripts are provided as modular references for each stage of the experiment. The `results/` directory contains the generated performance visualizations.
+
 
 ## How to Run
 
