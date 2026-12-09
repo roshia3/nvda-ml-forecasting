@@ -438,8 +438,6 @@ https://github.com/roshia3/nvda-ml-forecasting
 
 The repository contains the complete source code, datasets, notebook, and experimental visualizations.
 
-![GitHub Repository](screenshots/01_github_repository.png)
-
 ### Step 2: Open the Notebook in Google Colab
 
 1. Navigate to https://colab.research.google.com/.
@@ -453,7 +451,7 @@ The repository contains the complete source code, datasets, notebook, and experi
 
 Alternatively, download the `.ipynb` file from the repository and upload it directly to Google Colab.
 
-![Opening the Notebook](screenshots/02_open_notebook.png)
+![Opening the Notebook](screenshots/01_notebook.png)
 
 
 ### Step 3: Configure the Runtime and Dependencies
@@ -490,7 +488,7 @@ for library in [
     print(f"{library}: {version(library)}")
 ```
 
-![Software Environment](screenshots/03_dependencies.png)
+![Software Environment](screenshots/02_dependencies.png)
 
 ### Step 4: Load the Dataset
 
@@ -507,8 +505,6 @@ The processed dataset is available as:
 - `NVDA_processed_data.csv`
 
 Both datasets are included directly in the repository, so no separate external data storage service is required.
-
-![Dataset Retrieval](screenshots/04_dataset.png)
 
 ### Step 5: Execute the Experimental Pipeline
 
@@ -533,7 +529,7 @@ The notebook executes the following stages sequentially:
 
 All cells should be executed in their original order because later cells depend on variables created in earlier cells.
 
-![Notebook Execution](screenshots/05_run_all.png)
+![Notebook Execution](screenshots/03_execution.png)
 
 ### Step 6: Verify the Dataset Partitions
 
@@ -546,7 +542,7 @@ After preprocessing and chronological partitioning, the expected sample sizes ar
 | Testing Dataset | 301 |
 | Excluded Boundary Observation | 1 |
 
-![Dataset Partitions](screenshots/06_dataset_split.png)
+![Dataset Partitions](results/05_dataset_split.png)
 
 ### Step 7: Verify Model Performance
 
@@ -558,7 +554,7 @@ After model training and evaluation, the expected accuracy values from the origi
 | Logistic Regression | 54.50% | 54.15% |
 | Random Forest | 69.92% | 52.16% |
 
-![Model Evaluation Output](screenshots/07_model_results.png)
+![Model Evaluation Output](screenshots/04_results.png)
 
 The notebook also generates a grouped bar chart comparing training and testing accuracy.
 
