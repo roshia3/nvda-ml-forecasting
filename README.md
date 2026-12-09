@@ -2,7 +2,7 @@
 
 ### A controlled comparison of a linear baseline vs. a nonlinear ensemble for next-day NVDA direction
 
-![Python](https://img.shields.io/badge/Python-3.10+-blue)
+![Python](https://img.shields.io/badge/Python-3.13.18-blue)
 ![Colab](https://img.shields.io/badge/Google%20Colab-ready-orange)
 ![Status](https://img.shields.io/badge/status-completed-brightgreen)
 
