@@ -455,19 +455,42 @@ Alternatively, download the `.ipynb` file from the repository and upload it dire
 
 ![Opening the Notebook](screenshots/02_open_notebook.png)
 
+
 ### Step 3: Configure the Runtime and Dependencies
 
 Connect to the Google Colab runtime. A standard CPU runtime is sufficient for this experiment.
 
-The notebook includes the required imports and dependency installation commands.
+The original execution environment used Python 3.13.18. The recorded library versions are provided in `requirements.txt`.
 
-If additional dependencies are required, run the following command in a notebook cell:
+To install the recorded dependencies, upload `requirements.txt` to the Colab session and execute the following command in a notebook cell:
 
 ```python
-!pip install yfinance pandas numpy scikit-learn matplotlib
+!pip install -r requirements.txt
 ```
 
-![Runtime and Dependencies](screenshots/03_dependencies.png)
+Restart the runtime if prompted before executing the remaining notebook cells.
+
+The software environment and installed library versions can be verified using the following code:
+
+```python
+import sys
+import platform
+from importlib.metadata import version
+
+print("Python:", sys.version.split()[0])
+print("Operating System:", platform.platform())
+
+for library in [
+    "yfinance",
+    "pandas",
+    "numpy",
+    "scikit-learn",
+    "matplotlib"
+]:
+    print(f"{library}: {version(library)}")
+```
+
+![Software Environment](screenshots/03_dependencies.png)
 
 ### Step 4: Load the Dataset
 
