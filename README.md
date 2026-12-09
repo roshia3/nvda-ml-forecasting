@@ -4,7 +4,7 @@
 
 ![Python](https://img.shields.io/badge/Python-3.10+-blue)
 ![Colab](https://img.shields.io/badge/Google%20Colab-ready-orange)
-![Status](https://img.shields.io/badge/status-in%20progress-yellow)
+![Status](https://img.shields.io/badge/status-completed-brightgreen)
 
 **Author:** Roshia Dutta · University of Washington
 
@@ -39,6 +39,13 @@ This sits between theory (Fama) and heavy deep-learning work (Fischer & Krauss, 
 | Period | Jan 2020 – Dec 2025 |
 | Frequency | Daily |
 | Raw fields | Open, High, Low, Close, Volume |
+| Price Adjustment | Adjusted for stock splits and dividends |
+| Processed Observations | 1,502 |
+| Training Observations | 1,200 |
+| Testing Observations | 301 |
+| Boundary Gap | 1 observation |
+| Number of Input Features | 4 |
+| Prediction Target | Next-day stock price direction |
 
 ---
 
@@ -170,6 +177,10 @@ Logistic Regression achieved the highest testing accuracy of 54.15%, outperformi
 However, Logistic Regression correctly predicted only four additional observations compared to the majority-class baseline. This indicates that its improvement in predictive performance was limited.
 
 Random Forest, despite its greater complexity, performed slightly worse than the majority-class baseline on unseen data.
+
+![Training and Testing Accuracy](results/training_testing_accuracy.png)
+
+*Comparison of training and testing accuracies across all three classification models.*
 
 ---
 
@@ -355,10 +366,218 @@ The complete Jupyter notebook contains the end-to-end experimental pipeline, fro
 Individual Python scripts are provided as modular references for each stage of the experiment. The `results/` directory contains the generated performance visualizations.
 
 
-## How to Run
+## Technical Specifications
 
-1. Open `NVDA_Stock_Prediction.ipynb` in Google Colab.
-2. Run all cells. Dependencies: `pandas`, `numpy`, `yfinance`, `scikit-learn`, `matplotlib`.
+### Development and Execution Environment
+
+| Component | Specification |
+|---|---|
+| Programming Language | Python 3.13.18 |
+| Operating System | Linux 6.6.159+ (x86_64) |
+| System Library | glibc 2.39 |
+| Development Environment | Google Colaboratory |
+| Notebook Format | Jupyter Notebook (.ipynb) |
+| Version Control | GitHub |
+| Dataset Format | CSV |
+| Visualization Format | PNG |
+| Hardware Requirements | Standard CPU runtime |
+| GPU Required | No |
+| Internet Connection | Required for downloading data and dependencies |
+| Compilation Required | No |
+
+The complete experimental pipeline was developed and executed in Google Colaboratory. No specialized hardware or GPU acceleration is required to reproduce the experiments.
+
+Python is an interpreted programming language; therefore, no separate compilation step is required.
+
+### Software Dependencies
+
+The following software versions were recorded directly from the Google Colab execution environment.
+
+| Library | Version | Purpose |
+|---|---|---|
+| yfinance | 0.2.66 | Historical stock market data retrieval |
+| pandas | 2.2.3 | Data preprocessing and feature engineering |
+| NumPy | 2.4.6 | Numerical computation |
+| scikit-learn | 1.6.1 | Model training, evaluation, and cross-validation |
+| Matplotlib | 3.10.0 | Experimental result visualization |
+
+The recorded dependency versions are listed in `requirements.txt` to support reproducibility.
+
+![Software Environment and Library Versions](screenshots/03_dependencies.png)
+
+*Software environment and dependency versions obtained directly from Google Colab.*
+
+### Experimental Configuration
+
+| Parameter | Configuration |
+|---|---|
+| Stock Ticker | NVDA |
+| Data Period | January 2020 – December 2025 |
+| Training Samples | 1,200 |
+| Testing Samples | 301 |
+| Training/Testing Split | Approximately 80:20, chronological |
+| Boundary Gap | 1 observation |
+| Random State | 42 |
+| Cross-Validation | Five-fold TimeSeriesSplit |
+| Cross-Validation Gap | 1 observation |
+| Logistic Regression Maximum Iterations | 1,000 |
+| Random Forest Number of Trees | 100 |
+| Random Forest Maximum Depth | 5 |
+
+
+
+## How to Run and Reproduce the Experiments
+
+The complete experiment can be reproduced using the provided Jupyter notebook. The recommended execution environment is Google Colaboratory, which does not require a local Python installation.
+
+### Step 1: Access the GitHub Repository
+
+Navigate to the project repository:
+
+https://github.com/roshia3/nvda-ml-forecasting
+
+The repository contains the complete source code, datasets, notebook, and experimental visualizations.
+
+![GitHub Repository](screenshots/01_github_repository.png)
+
+### Step 2: Open the Notebook in Google Colab
+
+1. Navigate to https://colab.research.google.com/.
+2. Select **File > Open notebook**.
+3. Select the **GitHub** tab.
+4. Enter the following repository URL:
+
+   https://github.com/roshia3/nvda-ml-forecasting
+
+5. Select `NVDA_Stock_Prediction.ipynb`.
+
+Alternatively, download the `.ipynb` file from the repository and upload it directly to Google Colab.
+
+![Opening the Notebook](screenshots/02_open_notebook.png)
+
+### Step 3: Configure the Runtime and Dependencies
+
+Connect to the Google Colab runtime. A standard CPU runtime is sufficient for this experiment.
+
+The notebook includes the required imports and dependency installation commands.
+
+If additional dependencies are required, run the following command in a notebook cell:
+
+```python
+!pip install yfinance pandas numpy scikit-learn matplotlib
+```
+
+![Runtime and Dependencies](screenshots/03_dependencies.png)
+
+### Step 4: Load the Dataset
+
+The notebook retrieves historical NVIDIA stock market data from Yahoo Finance using the `yfinance` library.
+
+The dataset covers daily trading observations from January 2020 through December 2025.
+
+The original dataset is also included in the repository as:
+
+- `NVDA_raw_data.csv`
+
+The processed dataset is available as:
+
+- `NVDA_processed_data.csv`
+
+Both datasets are included directly in the repository, so no separate external data storage service is required.
+
+![Dataset Retrieval](screenshots/04_dataset.png)
+
+### Step 5: Execute the Experimental Pipeline
+
+From the Google Colab menu, select:
+
+**Runtime > Run all**
+
+The notebook executes the following stages sequentially:
+
+1. Historical data retrieval
+2. Dataset exploration
+3. Data cleaning and preprocessing
+4. Feature engineering
+5. Binary target generation
+6. Chronological training and testing split
+7. Majority-class baseline evaluation
+8. Logistic Regression training and evaluation
+9. Random Forest training and evaluation
+10. Classification metrics and confusion matrices
+11. Five-fold time-series cross-validation
+12. Experimental result visualization
+
+All cells should be executed in their original order because later cells depend on variables created in earlier cells.
+
+![Notebook Execution](screenshots/05_run_all.png)
+
+### Step 6: Verify the Dataset Partitions
+
+After preprocessing and chronological partitioning, the expected sample sizes are:
+
+| Dataset Partition | Expected Observations |
+|---|---:|
+| Total Processed Dataset | 1,502 |
+| Training Dataset | 1,200 |
+| Testing Dataset | 301 |
+| Excluded Boundary Observation | 1 |
+
+![Dataset Partitions](screenshots/06_dataset_split.png)
+
+### Step 7: Verify Model Performance
+
+After model training and evaluation, the expected accuracy values from the original experiment are:
+
+| Model | Training Accuracy | Testing Accuracy |
+|---|---:|---:|
+| Majority-Class Baseline | 54.67% | 52.82% |
+| Logistic Regression | 54.50% | 54.15% |
+| Random Forest | 69.92% | 52.16% |
+
+![Model Evaluation Output](screenshots/07_model_results.png)
+
+The notebook also generates a grouped bar chart comparing training and testing accuracy.
+
+![Training and Testing Accuracy](results/training_testing_accuracy.png)
+
+### Step 8: Verify Cross-Validation Results
+
+The five-fold time-series cross-validation procedure should produce the following mean accuracy values for the original dataset and experimental configuration:
+
+| Model | Mean Accuracy | Standard Deviation |
+|---|---:|---:|
+| Majority-Class Baseline | 54.00% | 2.68 pp |
+| Logistic Regression | 53.70% | 2.23 pp |
+| Random Forest | 53.80% | 2.18 pp |
+
+*pp = percentage points.*
+
+![Cross-Validation Output](screenshots/08_cross_validation.png)
+
+### Step 9: Access Generated Results
+
+The notebook generates experimental visualizations, including:
+
+- `model_comparison.png`
+- `training_testing_accuracy.png`
+- `majority-class_baseline_confusion_matrix.png`
+- `logistic_regression_confusion_matrix.png`
+- `random_forest_confusion_matrix.png`
+- `cross_validation.png`
+
+Copies of the original experimental visualizations are available in the `results/` directory.
+
+### Reproducibility Notes
+
+- The complete Jupyter notebook is the primary executable source file.
+- Individual Python scripts are provided as modular references for different stages of the experimental pipeline. They share variables and are not intended to be executed independently.
+- A fixed random state of 42 was used for Logistic Regression and Random Forest.
+- Chronological data partitioning and training-only feature standardization were used to prevent information leakage.
+- The original and processed datasets are preserved in the repository.
+- Historical data retrieved from Yahoo Finance may be revised by the data provider. Software version differences may also affect reproduced results.
+- For reproduction of the original experiment, the archived datasets and original software versions should be used.
+
 
 ---
 
