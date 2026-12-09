@@ -47,6 +47,16 @@ This sits between theory (Fama) and heavy deep-learning work (Fischer & Krauss, 
 | Number of Input Features | 4 |
 | Prediction Target | Next-day stock price direction |
 
+### Dataset Availability
+
+Both datasets are included directly in this repository:
+
+- [Original Dataset](NVDA_raw_data.csv)
+- [Processed Dataset](NVDA_processed_data.csv)
+
+The datasets are sufficiently small to be included in the
+software package. No external data storage is required.
+
 ---
 
 ## Why These Two Models?
@@ -356,6 +366,13 @@ nvda-ml-forecasting/
 │   ├── logistic_regression_confusion_matrix.png
 │   ├── random_forest_confusion_matrix.png
 │   └── cross_validation.png
+│
+├── screenshots/
+│   ├── README.md
+│   ├── 01_notebook.png
+│   ├── 02_dependencies.png
+│   ├── 03_execution.png
+│   └── 04_results.png
 │
 ├── requirements.txt                 # Required Python libraries
 └── README.md                        # Project documentation
