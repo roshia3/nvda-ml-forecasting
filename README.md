@@ -403,7 +403,7 @@ The following software versions were recorded directly from the Google Colab exe
 
 The recorded dependency versions are listed in `requirements.txt` to support reproducibility.
 
-![Software Environment and Library Versions](screenshots/03_dependencies.png)
+![Software Environment and Library Versions](screenshots/02_dependencies.png)
 
 *Software environment and dependency versions obtained directly from Google Colab.*
 
